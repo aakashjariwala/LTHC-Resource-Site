@@ -1,0 +1,44 @@
+<begin:section:about>
+Sample content for running the site locally. LTHC's Homeless Services helps people in Tippecanoe County, Indiana find shelter, meals and a path to stable housing. <br/>Walk-in hours are Monday to Friday, 8 AM to 4 PM. Call <a href="tel:5555550100">555-555-0100</a> any time.
+<end:section:about>
+<begin:section:resources>
+<begin:resources:Individual qualifications and services>
+To qualify as an individual you must be 18 or older, live in Tippecanoe County, and have no other place to stay tonight. <br/><b>Services:</b> overnight shelter, two meals a day, showers, laundry, mail pickup and a case manager who helps with ID, benefits and a housing plan.
+<end:resources:Individual qualifications and services>
+<begin:resources:Family qualifications and services>
+Families with children who have no housing should call <a href="tel:5555550101">555-555-0101</a>. <br/><b>Services:</b> help finding family shelter, rent and deposit assistance when funds allow, school enrollment support and referrals to child care.
+<end:resources:Family qualifications and services>
+<begin:resources:Veteran qualifications and services>
+Veterans of any discharge status can get a same-day screening. <br/><b>Services:</b> transitional housing beds, help applying for VA benefits, and rapid re-housing with short-term rent support.
+<end:resources:Veteran qualifications and services>
+<end:section:resources>
+<begin:section:Day Center>
+The Day Center is open every day from 7 AM to 7 PM with coffee, phone chargers, computers for job searches and a quiet room. No appointment needed.
+<end:section:Day Center>
+<begin:section:additional resources>
+<begin:additional resources:item>
+<b>Food pantry:</b> groceries every Tuesday and Thursday, 1 to 4 PM.
+<end:additional resources:item>
+<begin:additional resources:item>
+<b>Free clinic:</b> walk-in medical care on Wednesdays, 5 to 8 PM.
+<end:additional resources:item>
+<begin:additional resources:item>
+<b>Bus passes:</b> free 30-day passes for work, school and medical visits.
+<end:additional resources:item>
+<begin:additional resources:item>
+<b>Job readiness:</b> resume help and mock interviews every Monday.
+<end:additional resources:item>
+<end:section:additional resources>
+<begin:section:contacts>
+<begin:contacts:Apartments>
+<begin:contact><begin:name>Riverbend Apartments<end:name><begin:phone>555-555-0142<end:phone><begin:description>1 and 2 bedroom, accepts vouchers<end:description><end:contact>
+<begin:contact><begin:name>Maple Court<end:name><begin:phone>555-555-0157<end:phone><begin:description>Studios, utilities included<end:description><end:contact>
+<begin:contact><begin:name>Northgate Flats<end:name><begin:phone>555-555-0163<end:phone><begin:description>Near the bus line<end:description><end:contact>
+<begin:contact><begin:name>Oak Hollow<end:name><begin:phone>555-555-0178<end:phone><begin:description>Family units, 3 bedroom<end:description><end:contact>
+<end:contacts:Apartments>
+<begin:contacts:Houses and rooms>
+<begin:contact><begin:name>Harper Rentals<end:name><begin:phone>555-555-0184<end:phone><begin:description>Single-family homes<end:description><end:contact>
+<begin:contact><begin:name>Elm Street Rooms<end:name><begin:phone>555-555-0191<end:phone><begin:description>Furnished rooms, month to month<end:description><end:contact>
+<begin:contact><begin:name>Westside Property Group<end:name><begin:phone>555-555-0119<end:phone><begin:description>Duplexes, pets OK<end:description><end:contact>
+<end:contacts:Houses and rooms>
+<end:section:contacts>

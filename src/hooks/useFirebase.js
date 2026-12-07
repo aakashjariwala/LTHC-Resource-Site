@@ -13,17 +13,28 @@ const firebaseConfig = {
   measurementId: process.env.REACT_APP_MEASUREMENT_ID,
 }
 
-if (!process.env.REACT_APP_API_KEY || !process.env.REACT_APP_APP_ID)
+// Sample mode: `npm start` with no Firebase keys reads public/sample/lthc-sample.pdf instead.
+export const isSampleMode =
+  !process.env.REACT_APP_API_KEY && process.env.NODE_ENV === 'development'
+
+if (
+  !isSampleMode &&
+  (!process.env.REACT_APP_API_KEY || !process.env.REACT_APP_APP_ID)
+)
   console.log('missing firebase keys!')
 
-const app = initializeApp(firebaseConfig)
-const storage = getStorage(app)
-const auth = getAuth(app)
+const app = isSampleMode ? null : initializeApp(firebaseConfig)
+const storage = app && getStorage(app)
+const auth = app && getAuth(app)
 
 export default function useFirebase() {
   const [uid, setUid] = useState()
 
   useEffect(() => {
+    if (isSampleMode) {
+      setUid('sample')
+      return
+    }
     signInWithEmailAndPassword(
       auth,
       process.env.REACT_APP_USER_EMAIL,
@@ -38,11 +49,15 @@ export default function useFirebase() {
 
   const getPDFUrl = useCallback(async () => {
     if (!uid) return ''
+    if (isSampleMode) return '/sample/lthc-sample.pdf'
     return getDownloadURL(ref(storage, `lthc/${uid}/lthc.pdf`))
   }, [storage, uid])
 
   const uploadPDF = useCallback(
-    (pdf) => uploadBytes(ref(storage, `lthc/${uid}/lthc.pdf`), pdf),
+    (pdf) =>
+      isSampleMode
+        ? Promise.resolve()
+        : uploadBytes(ref(storage, `lthc/${uid}/lthc.pdf`), pdf),
     [storage, uid]
   )
 
