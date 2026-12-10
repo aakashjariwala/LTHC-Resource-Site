@@ -1,7 +1,7 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import {
   Box,
-  createTheme,
+  Button,
   CssBaseline,
   ThemeProvider,
   Typography,
@@ -9,50 +9,39 @@ import {
 import Main from './views/Main'
 import UploadPdf from './views/UploadPdf'
 import Footer from './components/Footer'
+import Header from './components/Header'
+import theme from './theme'
+
+function NotFound() {
+  return (
+    <Box sx={{ py: 10, textAlign: 'center' }}>
+      <Typography variant="h5">This page doesn&#39;t exist</Typography>
+      <Button component={Link} to="/" variant="contained" sx={{ mt: 3 }}>
+        Back to resources
+      </Button>
+    </Box>
+  )
+}
 
 function App() {
-  const theme = createTheme({
-    components: {
-      MuiButtonBase: {
-        defaultProps: {
-          disableRipple: true,
-        },
-      },
-    },
-    typography: {
-      button: { textTransform: 'none' },
-    },
-  })
-
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Box
-        sx={{
-          minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        <Box sx={{ flex: 1 }}>
-          <BrowserRouter>
+      <BrowserRouter>
+        <Box
+          sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}
+        >
+          <Header />
+          <Box sx={{ flex: 1 }}>
             <Routes>
-              <Route path="/" exact element={<Main />} />
-              <Route path="/upload-pdf" exact element={<UploadPdf />} />
-              <Route
-                path="*"
-                exact
-                element={
-                  <Typography variant="h5" sx={{ pt: 5, textAlign: 'center' }}>
-                    404 Page Not Found
-                  </Typography>
-                }
-              />
+              <Route path="/" element={<Main />} />
+              <Route path="/upload-pdf" element={<UploadPdf />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
-          </BrowserRouter>
+          </Box>
+          <Footer />
         </Box>
-        <Footer />
-      </Box>
+      </BrowserRouter>
     </ThemeProvider>
   )
 }

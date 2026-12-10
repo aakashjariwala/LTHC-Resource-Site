@@ -1,6 +1,12 @@
-/* eslint-disable no-nested-ternary */
 /* eslint-disable import/no-cycle */
-import { Container, Typography } from '@mui/material'
+import {
+  Alert,
+  Box,
+  CircularProgress,
+  Container,
+  Stack,
+  Typography,
+} from '@mui/material'
 import { createContext, useContext } from 'react'
 import AboutView from '../../components/About'
 import RequirementAccordion from '../../components/RequirementAccordion'
@@ -12,36 +18,76 @@ import Section from '../../components/Section'
 const SiteDataContext = createContext()
 export const useSiteDataContext = () => useContext(SiteDataContext)
 
+function Status({ siteData, preview, pdf }) {
+  if (siteData.isParsing)
+    return (
+      <Stack
+        alignItems="center"
+        spacing={2}
+        sx={{ py: 10, color: 'text.secondary' }}
+      >
+        <CircularProgress size={32} />
+        <Typography>
+          {preview ? 'Reading the PDF…' : 'Loading resources…'}
+        </Typography>
+      </Stack>
+    )
+  if (siteData.error)
+    return (
+      <Alert severity="error" sx={{ my: 4 }}>
+        {siteData.error}
+        {!preview && ' Please try again in a few minutes.'}
+      </Alert>
+    )
+  if (preview && !pdf)
+    return (
+      <Typography color="text.secondary" sx={{ py: 6, textAlign: 'center' }}>
+        Pick a PDF above to see the site it will make.
+      </Typography>
+    )
+  return (
+    <Alert severity="warning" sx={{ my: 4 }}>
+      {preview
+        ? 'No sections found in this PDF. Check that it uses the <begin:section:…> tags.'
+        : 'There are no resources to show yet.'}
+    </Alert>
+  )
+}
+
 function Main({ pdf, preview }) {
   const siteData = SiteData(preview, pdf)
+  const ready = !siteData.isParsing && siteData.sectionsToShow.length > 0
 
   return (
     <SiteDataContext.Provider value={siteData}>
-      <Container sx={{ py: 5 }}>
-        {siteData.sectionsToShow.length === 0 ? (
-          <Typography variant="h5">
-            {!preview
-              ? ''
-              : !pdf
-              ? 'Please upload pdf'
-              : siteData.isParsing
-              ? 'Loading...'
-              : 'Unable to parse pdf...'}
-          </Typography>
+      <Container
+        maxWidth="md"
+        disableGutters={preview}
+        sx={{ py: preview ? 0 : { xs: 3, sm: 5 } }}
+      >
+        {!ready ? (
+          <Status siteData={siteData} preview={preview} pdf={pdf} />
         ) : (
-          siteData.sectionsToShow.flatMap((section) => {
-            if (section.type === 'section')
-              return [<Section key={section.text} section={section} />]
-            if (section.type === 'about')
-              return [<AboutView key={section.type} />]
-            if (section.type === 'resources')
-              return [<RequirementAccordion key={section.type} />]
-            if (section.type === 'additional resources')
-              return [<Resources key={section.type} />]
-            if (section.type === 'contacts')
-              return [<Contacts key={section.type} />]
-            return []
-          })
+          <Stack spacing={{ xs: 4, sm: 5 }}>
+            {siteData.sectionsToShow.map((section) => {
+              if (section.type === 'section')
+                return (
+                  <Section
+                    key={section.title || section.text}
+                    section={section}
+                  />
+                )
+              if (section.type === 'about')
+                return <AboutView key={section.type} />
+              if (section.type === 'resources')
+                return <RequirementAccordion key={section.type} />
+              if (section.type === 'additional resources')
+                return <Resources key={section.type} />
+              if (section.type === 'contacts')
+                return <Contacts key={section.type} />
+              return <Box key={section.type} />
+            })}
+          </Stack>
         )}
       </Container>
     </SiteDataContext.Provider>

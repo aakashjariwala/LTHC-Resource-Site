@@ -4,10 +4,8 @@ name: Deploy to server
 
 # Controls when the action will run.
 on:
-  # Triggers the workflow on a push to the main branch
-  push:
-    branches: [main]
-  # Allow manual trigger
+  # Manual only since 2026: the club's server and its secrets are gone, so a
+  # deploy on every push to main could only fail.
   workflow_dispatch:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
