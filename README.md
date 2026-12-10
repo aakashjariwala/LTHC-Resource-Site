@@ -55,14 +55,10 @@ With no Firebase keys, `npm start` runs in **sample mode**: it reads `public/sam
 
 ## How it works
 
-```mermaid
-flowchart LR
-  staff["LTHC staff"] -->|upload PDF + passphrase| site["React app"]
-  site -->|store lthc.pdf| storage[("Firebase Storage")]
-  storage -->|download on page load| site
-  site -->|pdf.js text| parser["SiteData.js parser"]
-  parser -->|sections| ui["MUI components"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.svg">
+  <img src="docs/readme/architecture-light.svg" alt="How the parts connect: LTHC staff upload a PDF with a passphrase to the React app, which stores it in Firebase Storage and downloads it on each page load. pdf.js pulls out the text, the SiteData.js parser turns it into sections, and MUI components show them.">
+</picture>
 
 The PDF is the content management system. `src/hooks/parsePdf.js` pulls the text out with pdf.js, and `src/hooks/SiteData.js` reads tags in it to build the page, in the order they appear:
 
