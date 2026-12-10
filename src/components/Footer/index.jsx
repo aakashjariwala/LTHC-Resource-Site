@@ -1,147 +1,75 @@
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { Box, Container, Link, Stack, Typography } from '@mui/material'
+
+const linkSx = {
+  color: '#1A8F0E',
+  fontWeight: 600,
+  textDecoration: 'none',
+  '&:hover': { textDecoration: 'underline' },
+}
 
 export default function Footer() {
-  const theme = useTheme()
-  const isSmall = useMediaQuery(theme.breakpoints.down('sm'))
-
   return (
-    <div style={{ width: '100%' }}>
-      <footer
-        style={{
-          bottom: 0,
-          borderTop: '2px solid #dbdbdb',
-          position: 'relative',
-          textAlign: 'left',
-          width: '100%',
-          height: 'auto',
-          fontSize: '10pt',
-          padding: '10px 0',
+    <Box
+      component="footer"
+      sx={{
+        borderTop: 1,
+        borderColor: 'divider',
+        bgcolor: 'background.paper',
+        mt: 6,
+      }}
+    >
+      <Container
+        maxWidth="md"
+        sx={{
+          py: 2.5,
+          display: 'flex',
+          flexDirection: { xs: 'column', sm: 'row' },
+          alignItems: { xs: 'flex-start', sm: 'center' },
+          gap: 2,
         }}
       >
-        {/* Logo */}
-        <a href="https://htfpurdue.org" target="_blank" rel="noreferrer">
-          <img
-            alt="Hack the Future Logo"
-            src="/htf-logo.png"
-            style={{
-              display: 'inline-block',
-              height: 'auto',
-              marginLeft: '3vw',
-              textAlign: 'left',
-              verticalAlign: 'middle',
-              width: '36px',
-              padding: '10px 0 0 0',
-            }}
-          />
-        </a>
-        <div
-          style={{
-            display: 'inline-block',
-            textAlign: 'left',
-            verticalAlign: 'top',
-            marginLeft: '3vw',
-          }}
+        <Stack
+          direction="row"
+          alignItems="center"
+          spacing={1.5}
+          sx={{ flex: 1 }}
         >
-          <p
-            style={{
-              marginBottom: 0,
-              marginTop: 0,
-              padding: '10px 0 10px 0',
-            }}
-          >
+          <a href="https://htfpurdue.org" target="_blank" rel="noreferrer">
+            <img
+              alt="Hack the Future logo"
+              src="/htf-logo.png"
+              width="32"
+              style={{ display: 'block' }}
+            />
+          </a>
+          <Typography variant="body2" color="text.secondary">
             Website developed by{' '}
-            <a
-              style={{
-                color: '#1FA710',
-                '&:hover': {
-                  opacity: '50%',
-                  textDecoration: 'none',
-                },
-              }}
+            <Link
               href="https://htfpurdue.org"
               target="_blank"
               rel="noreferrer"
+              sx={linkSx}
             >
               Hack the Future
-            </a>
+            </Link>
             , a club at Purdue University.
-          </p>
-        </div>
-        {/* Content links for Hack the Future */}
-        <div
-          style={{
-            float: isSmall ? 'none' : 'right',
-            display: isSmall ? 'inline-block' : 'block',
-            margin: isSmall ? '0 3vw 0 3vw' : '0 3vw 0 0',
-            textAlign: 'left',
-            height: 'fit-content',
-          }}
-        >
-          {/* Hack the Future email */}
-          <div
-            style={{
-              display: 'inline-block',
-              textAlign: 'left',
-              verticalAlign: 'top',
-              marginLeft: isSmall ? 0 : '3vw',
-            }}
+          </Typography>
+        </Stack>
+        <Stack direction="row" spacing={2.5} className="htf-links">
+          <Link variant="body2" href="mailto:htfpurdue@gmail.com" sx={linkSx}>
+            htfpurdue@gmail.com
+          </Link>
+          <Link
+            variant="body2"
+            href="https://www.instagram.com/hackthefuturepurdue/"
+            target="_blank"
+            rel="noreferrer"
+            sx={linkSx}
           >
-            <p
-              style={{
-                marginBottom: 0,
-                marginTop: 0,
-                padding: isSmall ? '0 0 10px 0' : '10px 0 10px 0',
-              }}
-            >
-              <a
-                style={{
-                  color: '#1FA710',
-                  '&:hover': {
-                    opacity: '50%',
-                    textDecoration: 'none',
-                  },
-                }}
-                href="mailto:htfpurdue@gmail.com"
-              >
-                htfpurdue@gmail.com
-              </a>
-            </p>
-          </div>
-          {/* Hack the Future instagram link */}
-          <div
-            style={{
-              display: 'inline-block',
-              textAlign: 'left',
-              verticalAlign: 'top',
-              marginLeft: '3vw',
-            }}
-          >
-            <p
-              style={{
-                marginBottom: 0,
-                marginTop: 0,
-                padding: isSmall ? '0 0 10px 0' : '10px 0 10px 0',
-              }}
-            >
-              <a
-                style={{
-                  color: '#1FA710',
-                  '&:hover': {
-                    opacity: '50%',
-                    textDecoration: 'none',
-                  },
-                }}
-                href="https://www.instagram.com/hackthefuturepurdue/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Instagram
-              </a>
-            </p>
-          </div>
-        </div>
-      </footer>
-    </div>
+            Instagram
+          </Link>
+        </Stack>
+      </Container>
+    </Box>
   )
 }

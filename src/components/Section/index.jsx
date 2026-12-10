@@ -1,15 +1,14 @@
-import { Container, Box, Typography } from '@mui/material'
+import { Box } from '@mui/material'
+import SectionCard from '../SectionCard'
 
 function Section({ section }) {
   return (
-    <Container>
-      {section?.title && (
-        <Typography variant="h6" sx={{ textAlign: 'center' }}>
-          {section.title}
-        </Typography>
-      )}
-      <Box dangerouslySetInnerHTML={{ __html: section.text }} />
-    </Container>
+    <SectionCard title={section?.title}>
+      <Box
+        sx={{ lineHeight: 1.65 }}
+        dangerouslySetInnerHTML={{ __html: section.text }}
+      />
+    </SectionCard>
   )
 }
 

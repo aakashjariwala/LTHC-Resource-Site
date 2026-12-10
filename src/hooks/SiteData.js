@@ -10,47 +10,52 @@ export default function SiteData(preview, pdf) {
   const [additionalResourcesText, setAdditionalResourcesText] = useState([])
   const [resourcesText, setResourcesText] = useState([])
   const [contactsText, setContactsText] = useState({})
-  const [isParsing, setIsParsing] = useState(false)
+  // The public page starts out loading; the upload preview waits for a file.
+  const [isParsing, setIsParsing] = useState(!preview)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
-    if (preview) {
-      if (!pdf) return
-      setIsParsing(true)
-
+    const fail = (message) => (err) => {
+      if (err) console.log(err)
+      setError(message)
+      setIsParsing(false)
+    }
+    const readPdf = (file, message) => {
       const fileReader = new FileReader()
-      fileReader.readAsDataURL(pdf)
       fileReader.onloadend = async (event) => {
-        const array = convertDataURIToBinary(event.target.result)
-        const text = await pdfAsArray(array)
-        parseText(text)
+        try {
+          const array = convertDataURIToBinary(event.target.result)
+          parseText(await pdfAsArray(array))
+        } catch (err) {
+          fail(message)(err)
+        }
       }
+      fileReader.onerror = fail(message)
+      fileReader.readAsDataURL(file)
+    }
+
+    if (preview) {
+      setSectionsToShow([])
+      setError(null)
+      if (!pdf) {
+        setIsParsing(false)
+        return
+      }
+      setIsParsing(true)
+      readPdf(pdf, "That file couldn't be read as a PDF.")
       return
     }
 
+    const loadFailed = "The resources couldn't be loaded right now."
     getPDFUrl()
       .then((url) => {
-        setIsParsing(true)
         if (!url) return
         axios
-          .get(url, {
-            responseType: 'blob',
-          })
-          .then((res) => {
-            const blob = res.data
-            const file = new File([blob], 'temp.pdf')
-            const fileReader = new FileReader()
-            fileReader.readAsDataURL(file)
-            fileReader.onloadend = async (event) => {
-              const array = convertDataURIToBinary(event.target.result)
-              const text = await pdfAsArray(array)
-              parseText(text)
-            }
-          })
-          .catch((err) => console.log(err))
+          .get(url, { responseType: 'blob' })
+          .then((res) => readPdf(new File([res.data], 'temp.pdf'), loadFailed))
+          .catch(fail(loadFailed))
       })
-      .catch((e) => {
-        if (e.code === 'storage/object-not-found') console.log('No pdf found')
-      })
+      .catch(fail(loadFailed))
   }, [preview, pdf, getPDFUrl])
 
   const parseAbout = (text) => {
@@ -244,12 +249,12 @@ export default function SiteData(preview, pdf) {
         parseContacts(newText)
         sections.push({ type: 'contacts' })
         endTag = '<end:section:contacts>'
-      } else if (tagType === '') {
-        sections.push(parseSection('', newText))
-        endTag = '<end:section>'
       } else {
         sections.push(parseSection(tagType, newText))
-        endTag = `<end:section:${tagType}>`
+        // tagType already starts with ':' (or is empty), so this matches the
+        // tag exactly. The old `<end:section:${tagType}>` was one character
+        // too long and cut the first character after every custom section.
+        endTag = `<end:section${tagType}>`
       }
       newText =
         newText.substring(0, idx) +
@@ -270,5 +275,6 @@ export default function SiteData(preview, pdf) {
     resourcesText,
     contactsText,
     isParsing,
+    error,
   }
 }

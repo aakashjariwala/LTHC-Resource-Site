@@ -21,7 +21,7 @@ export const convertDataURIToBinary = (dataURI) => {
 }
 
 export const pdfAsArray = (array) => {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     let documentText = ''
 
     pdfjs
@@ -75,6 +75,7 @@ export const pdfAsArray = (array) => {
         },
         (err) => {
           console.error('Error:', err)
+          reject(err)
         }
       )
   })
