@@ -1,6 +1,5 @@
 flowchart LR
-  staff["LTHC staff"] -->|upload PDF + passphrase| site["React app"]
-  site -->|store lthc.pdf| storage[("Firebase Storage")]
-  storage -->|download on page load| site
-  site -->|pdf.js text| parser["SiteData.js parser"]
-  parser -->|sections| ui["MUI components"]
+  upload["Upload page"] -->|PDF| storage[("Firebase")]
+  storage -->|PDF| pdfjs["pdf.js"]
+  pdfjs -->|text| parser["parseSite"]
+  parser -->|sections| page["Public page"]
