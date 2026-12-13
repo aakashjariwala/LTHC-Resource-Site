@@ -1,6 +1,7 @@
 /* eslint-disable import/no-cycle */
 import {
   Alert,
+  AlertTitle,
   Box,
   CircularProgress,
   Container,
@@ -54,6 +55,20 @@ function Status({ siteData, preview, pdf }) {
   )
 }
 
+// Staff see which tags to fix. Visitors just get the parts that could be read.
+function TagProblems({ problems }) {
+  return (
+    <Alert severity="warning">
+      <AlertTitle>Fix these tags in the PDF first</AlertTitle>
+      <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
+        {problems.map((problem) => (
+          <li key={problem}>{problem}</li>
+        ))}
+      </Box>
+    </Alert>
+  )
+}
+
 function Main({ pdf, preview }) {
   const siteData = SiteData(preview, pdf)
   const ready = !siteData.isParsing && siteData.sectionsToShow.length > 0
@@ -69,6 +84,9 @@ function Main({ pdf, preview }) {
           <Status siteData={siteData} preview={preview} pdf={pdf} />
         ) : (
           <Stack spacing={{ xs: 4, sm: 5 }}>
+            {preview && siteData.problems.length > 0 && (
+              <TagProblems problems={siteData.problems} />
+            )}
             {siteData.sectionsToShow.map((section) => {
               if (section.type === 'section')
                 return (

@@ -27,7 +27,7 @@
     "build": "DISABLE_ESLINT_PLUGIN=true react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "lint": "eslint .",
+    "lint": "eslint --ext .js,.jsx .",
     "prod": "docker-compose -p lthc-app up -d"
   },
   "eslintConfig": {

@@ -19,6 +19,7 @@ function About() {
       <Box
         sx={{
           display: 'inline-flex',
+          overflow: 'hidden',
           bgcolor: '#fff',
           borderRadius: 3,
           p: 1.25,
