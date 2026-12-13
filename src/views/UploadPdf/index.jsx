@@ -52,7 +52,8 @@ export default function UploadPdf() {
       setMessage({ severity: 'error', text: 'Pick a PDF first.' })
       return
     }
-    if (phrase !== process.env.REACT_APP_LTHC_PASS) {
+    // Sample mode has no passphrase to check against, so any will do.
+    if (!isSampleMode && phrase !== process.env.REACT_APP_LTHC_PASS) {
       setMessage({ severity: 'error', text: 'That passphrase isn’t right.' })
       setPhrase('')
       return
